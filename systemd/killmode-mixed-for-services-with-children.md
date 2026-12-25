@@ -10,5 +10,5 @@ still alive.
 KillMode=mixed
 ```
 
-`mixed` sends SIGTERM to the main process only, then SIGKILL to whatever is left in the group after the
-timeout.
+`mixed` sends SIGTERM to the main process only. As soon as that process exits, or the stop timeout runs out,
+whatever is left in the group gets SIGKILL. So the main process has to wait for its children before it exits.
