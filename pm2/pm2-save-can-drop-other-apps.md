@@ -1,8 +1,9 @@
 # `pm2 save` can drop other people's apps
 
-`pm2 save` writes the process list that is running *right now* to `~/.pm2/dump.pm2`, and that dump is what
-`pm2 resurrect` (and the startup script after a reboot) brings back. If some apps on a shared server were
-stopped or deleted when you ran it, they are gone from the dump and will not come back after the next reboot.
+`pm2 save` writes whatever `pm2 list` shows *right now* to `~/.pm2/dump.pm2`, and that dump is what
+`pm2 resurrect` (and the startup script after a reboot) brings back. Apps missing from the list
+are gone from the dump and will not come back after the next reboot. Stopped apps are saved as stopped, and come
+back stopped (checked in the pm2 7.1.4 source).
 
 Look first:
 
